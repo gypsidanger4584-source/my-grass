@@ -1,0 +1,32 @@
+import java.util.*;
+class Solution {
+    public int solution(int[] priorities, int location) {
+        Queue<int[]> queue = new LinkedList<>();
+        int count = 0;
+        
+        for(int i = 0; i < priorities.length; i++){
+            queue.offer(new int[]{priorities[i],i});
+        }
+        
+        while(!queue.isEmpty()){
+            int[] current = queue.poll();
+            boolean hasHigher = false;
+            
+            for(int[] process : queue){
+            if(process[0] >  current[0]){
+                hasHigher = true;
+                break;
+            }
+        }
+            if(hasHigher) {
+                queue.offer(current);
+            }else{
+                count++;
+                if(current[1] == location){
+                    return count;
+                }
+            }
+        }
+        return count;
+    }
+}
